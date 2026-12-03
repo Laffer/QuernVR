@@ -1,6 +1,6 @@
 # Quern VR
 
-Quern VR adds tracked, same-frame stereo rendering to the Windows x64 GOG build of *Quern – Undying Thoughts* on Unity 5.6.4p4. It submits both game-rendered eyes through OpenXR and uses Quern's keyboard, mouse, and gamepad controls. The release was tested with Oculus OpenXR.
+Quern VR adds tracked, same-frame stereo rendering to the Windows x64 GOG & Steam build of *Quern – Undying Thoughts* on Unity 5.6.4p4. It submits both game-rendered eyes through OpenXR and uses Quern's keyboard, mouse, and gamepad controls. The release was tested with Oculus OpenXR.
 
 ## Install and play
 
