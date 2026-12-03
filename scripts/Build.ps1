@@ -20,7 +20,15 @@ New-Item -ItemType Directory -Force -Path $binDir | Out-Null
 ) $references $sources
 if ($LASTEXITCODE -ne 0) { throw 'Managed plugin build failed.' }
 
-& cmake -S $workspace -B $buildDir -G 'Visual Studio 17 2022' -A x64
+$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+$vsMajor = if (Test-Path -LiteralPath $vswhere) {
+    (& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion) -replace '\..*$', ''
+}
+$generator = switch ($vsMajor) {
+    '18' { 'Visual Studio 18 2026' }
+    default { 'Visual Studio 17 2022' }
+}
+& cmake -S $workspace -B $buildDir -G $generator -A x64
 if ($LASTEXITCODE -ne 0) { throw 'Native configuration failed.' }
 & cmake --build $buildDir --config Release --target QuernVRNative --parallel
 if ($LASTEXITCODE -ne 0) { throw 'Native plugin build failed.' }
